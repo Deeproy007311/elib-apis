@@ -1,14 +1,17 @@
 import express from "express";
 import globalErrorHandler from "./middleware/globalErrorHandler";
+import userRouter from "./user/userRouter";
 
 const app = express();
 
 // Routes
-app.get("/", (req, res, next) => {  
-    res.json({ message: "Hii" });
+app.get("/", (req, res, next) => {
+  res.json({ message: "Hii" });
 });
 
+app.use("/api/users",userRouter);
+
 // Global error handler
-app.use(globalErrorHandler)
+app.use(globalErrorHandler);
 
 export default app;
