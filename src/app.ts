@@ -6,8 +6,10 @@ const app = express();
 app.use(express.json());
 
 // Routes
-app.get("/", (req, res, next) => {
-  res.json({ message: "Hii" });
+app.get("/", (req, res) => {
+  res.json({
+    message: "Hii"
+  });
 });
 
 app.use("/api/users",userRouter);
